@@ -1,0 +1,418 @@
+
+<!DOCTYPE html> 
+<html lang="ru-RU">
+{% include "includes/head.html" %}
+<body>
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3EL26EFR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Q3EL26EFR9');
+</script>
+	
+	<!-- Yandex.Metrika counter -->
+<script >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(86582371, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/86582371" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+	
+
+<div class="webpage">
+
+<div id="wrapper">
+
+{% include "includes/head-line.html" %}
+
+<div class="container">
+<div class="row">
+<div class="col-md-12">
+
+<div class="page">
+</div>
+<h1>Генератор случайных чисел без повторений</h1>
+<div id="one-news2">
+<div class="page2">
+<style>
+#wrapper2{
+	width:95%; max-width:550px; height:95%; min-height:350px; text-align:center; margin:0px auto;
+	border-radius:15px; border:3px solid gray;
+	padding:20px;border:1px solid #d4d4d4;box-shadow:5px 5px 20px rgba(0, 0, 0, 0.1);
+	background-color: #F5F5F5;
+}
+
+#link{text-decoration:none; border-bottom:1px dashed black; color:rgba(10,131,191,1);}
+#link:hover{color:rgba(0,174,234,1);}
+
+#my-title{text-align:center; padding-bottom:10px; font-size:22px; line-height:22px;}
+
+@keyframes slidein {
+  from {
+    transform: translateY(-20%);
+    opacity:0;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity:1;
+  }
+}
+
+@keyframes slideout {
+  from {
+    transform: translateY(+20%);
+    opacity:0;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity:1;
+  }
+}
+
+#numbers{
+	display:flex; flex-wrap:wrap; line-height:45px; justify-content:center; align-items:center; padding:40px; font-size:80px;
+}
+
+.numbers-anim{
+	animation-duration: 0.8s;
+	animation-name: slideout;
+}
+
+.numbers-anim2{
+	animation-duration: 0.8s;
+	animation-name: slidein;
+}
+
+#btns{display:flex; justify-content:center;}
+
+#my-button,#my-button2{
+border-radius:25px;
+padding:10px 20px;
+margin:0 4px;
+font-family: 'Lobster-Regular';
+url('wp-content/themes/federicos/fonts/Lobster-Regular.ttf') format('truetype'),
+font-weight: normal;
+font-style: italic;
+background: linear-gradient(0deg, rgba(13, 62, 46, 0.69) 10%, rgb(16, 151, 151) 80%);
+color:white;
+text-align:center;
+font-size:16px;
+transition: 0.5s;
+cursor:pointer;
+-moz-user-select: none; -webkit-user-select: none;
+}
+
+.my-button,.my-button2{
+border-radius:25px;
+padding:10px 20px;
+margin:0 4px;
+font-family: 'Lobster-Regular';
+url('wp-content/themes/federicos/fonts/Lobster-Regular.ttf') format('truetype'),
+font-weight: normal;
+font-style: italic;
+background: linear-gradient(0deg, rgba(13, 62, 46, 0.69) 10%, rgb(16, 151, 151) 80%);
+color:white;
+text-align:center;
+font-size:16px;
+transition: 0.5s;
+cursor:pointer;
+-moz-user-select: none; -webkit-user-select: none;
+}
+
+.my-button:hover,.my-button2:hover{background: linear-gradient(0deg, rgba(25, 42, 38, 0.69) 10%, rgb(6, 131, 128) 100%);}
+
+textarea,input[type=text]{border:1px solid gray; border-radius:5px; padding:5px; outline:none;}
+textarea:hover,input[type=text]:hover{border-color:gray;}
+
+
+#list2{display:none;}
+#list3{display:none;}
+#main-title{display:none;}
+#time{display:none;}
+
+#number-list2{font-size:32px; line-height:45px; display:none;}
+#main-title,#number-list2{font-style: italic;}
+
+#share-spoiler,#share-links{display:none; padding-top:5px;}
+
+</style>
+
+
+
+	<div id="wrapper2">
+		<div id="list1" style="padding-top: 70px;" class="list">
+			Введите количество билетов:<br><br>
+			<input class="input-range" style="width:50px; text-align:center; margin-top: 15px; margin-bottom: 15px;" id="number-end" type="text" maxlength="4" value="100" data-min="" data-max="4000" autocomplete="off"><br><br>
+			<div id="btns"><div class="my-button" onclick="Start()">Продолжить</div></div>
+		</div>
+		<div id="list2" class="list">
+			<div class="my-title"><p>Проверка билетов:</p></div>
+
+			<textarea id="number-list" style="width:80%; height: 150px;" maxlength="8388607" autocomplete="off" placeholder="укажите список целых чисел, через пробел"></textarea>
+			<div style="text-align:center; padding:30px 0;"><span id="time-title">Сейчас:</span> <span id="date">14.3.2026, 10:01:14, GMT 0</span></div>
+			<div id="btns"><div class="my-button" onclick="Edit()">Продолжить</div></div>
+		</div>
+		<div id="list3" class="list">
+			<div id="outNumTitle" class="my-title">Поздравляем:</div>
+			<div id="numbers">0</div>
+			<div id="time2" style="text-align:center; padding:20px 0;"><span id="time-title">Сейчас:</span> <span id="date3">14.3.2026, 10:01:14, GMT 0</span></div>
+			<div id="time" style="text-align:center; padding:20px 0;"><span id="time-title">Сгенерировано:</span> <span id="date2"></span></div>
+			<div id="btns"><div id="gen-btn" class="my-button" onclick="Gen()">Сгенерировать</div><div id="again-btn" class="my-button" onclick="location.reload()">Заново</div></div>
+			<div id="main-title" style="padding-top: 20px;" class="my-title">Победившие билеты:</div>
+			<div id="number-list2" style="padding-bottom: 0px;">0</div>
+			
+			<div id="share-links"><a href="#" style="border-bottom:1px dashed black; color:rgba(10,131,191,1);" id="link" onclick="SaveNumbers(); return false">Поделиться результатом</a><br>
+			</div>
+			<div id="share-spoiler">
+				<a href="#" id="link" style="border-bottom:1px dashed black; color:rgba(10,131,191,1);" onclick="copyLink(); return false">Скопировать в буфер обмена</a><br>
+				<textarea id="link-show" style="width:250px; height:40px; margin-top:16px;" autocomplete="off" placeholder="ссылка"></textarea>
+			</div>
+			
+		</div>
+	</div>
+
+<script>
+	let timerId;
+	let timerStarted = true;
+
+	function GetData(URL){
+		return new Promise(function(resolve, reject) {
+			var request = new XMLHttpRequest();
+			
+			request.open('GET', URL, true);
+			
+			request.onload = function() {
+				if	(request.status == 200)
+					resolve(request.responseText);
+				else
+					reject();
+			}
+
+			request.onerror = function() {
+				reject();
+			};
+			
+			request.send();
+		});
+	}
+
+	function Start(){
+		let max = document.getElementById('number-end').value;
+		if (max.trim() == '')
+			return;
+			
+		GetData('/modules/nrandsteps/api.php?step=1&max=' + max).then(function(responseText) {
+			document.getElementById('list1').style.display='none';
+			document.getElementById('list2').style.display='block';
+			
+			if (responseText.indexOf('|') == -1) {
+				document.getElementById('number-list').value = responseText;
+			} else {
+				let Results = responseText.split('|');
+				document.getElementById('number-list').value = Results[0].replaceAll(',', ' ');
+				document.getElementById('date').innerHTML = Results[1];
+			}
+		}).catch(function() {
+			alert('API недоступен');
+		});	
+	}
+	
+	function Edit(){
+		let numbersList = document.getElementById('number-list').value;
+		numbersList = numbersList.trim();
+		if (numbersList == '')
+			return;
+		numbersList = numbersList.replaceAll(' ', ',');
+		
+		GetData('/modules/nrandsteps/api.php?step=2&nums=' + numbersList).then(function(responseText) {
+			document.getElementById('list2').style.display='none';
+			document.getElementById('list3').style.display='block';
+			document.getElementById('number-list').value='';
+			document.getElementById('date2').innerHTML = document.getElementById('date').innerHTML;
+			document.getElementById('again-btn').style.display='none';
+			document.getElementById('outNumTitle').innerHTML = 'Готово, нажмите Сгенерировать<br>';
+				
+		}).catch(function() {
+			alert('API недоступен');
+		});	
+	}
+	
+	function Gen(){
+		document.getElementById('numbers').setAttribute('class', '');
+		
+		GetData('/modules/nrandsteps/api.php?step=3').then(function(responseText) {
+			document.getElementById('list2').style.display='none';
+			document.getElementById('list3').style.display='block';
+			document.getElementById('number-list').value='';
+			document.getElementById('number-list2').style.display='block';
+			document.getElementById('outNumTitle').innerHTML = 'Поздравляем:';
+			document.getElementById('numbers').style.display='block';
+			document.getElementById('main-title').style.display='block';
+			document.getElementById('main-title').innerHTML = 'Победившие билеты:';
+			document.getElementById('again-btn').style.display='';
+			document.getElementById('time').style.display='block';
+			document.getElementById('time2').style.display='none';
+			document.getElementById('share-links').style.display='block';
+			
+			if (responseText.indexOf('|') == -1) {
+				document.getElementById('number-list2').innerHTML = responseText;
+			} else {
+				let Results = responseText.split('|');
+				if (Results[0] != 'DONE') {
+					//document.getElementById('number-list2').value = Results[0].replaceAll(',', ' ');
+					document.getElementById('numbers').innerHTML = Results[2];
+					document.getElementById('time').style.display='block';
+					document.getElementById('date2').innerHTML = Results[1];
+					if (document.getElementById('number-list2').innerHTML == '0') document.getElementById('number-list2').innerHTML = '';
+					document.getElementById('number-list2').innerHTML += Results[2] + ' ';
+				} else {
+					
+					document.getElementById('numbers').style.fontSize = '32px';
+					document.getElementById('numbers').innerHTML = 'Билетов больше нет.';
+					document.getElementById('outNumTitle').innerHTML = 'Розыгрыш завершён!';
+					
+					/*document.getElementById('outNumTitle').innerHTML = '<br><br><br>Билетов больше нет<br><br>';
+					document.getElementById('time').style.display='none';
+					document.getElementById('numbers').innerHTML = '';
+					document.getElementById('number-list2').innerHTML='';
+					document.getElementById('main-title').style.display='none';
+					document.getElementById('numbers').style.display='none';
+					document.getElementById('number-list2').style.display='none';
+					document.getElementById('gen-btn').style.display='none';*/
+				}
+			}
+			
+			document.getElementById('numbers').setAttribute('class', 'numbers-anim2');
+			
+		}).catch(function() {
+			alert('API недоступен');
+		});	
+	}
+	
+	function SaveNumbers(){
+		let curNumber = document.getElementById('numbers').innerHTML;
+		let numbersList = document.getElementById('number-list2').innerHTML;
+
+		numbersList = numbersList.trim();
+		numbersList = numbersList.replaceAll(' ', ',');
+		let curDate = document.getElementById('date2').innerHTML;
+
+		GetData('/modules/nrandsteps/api.php?save=1&n=' + curNumber + '&d=' + curDate + '&nums=' + numbersList).then(function(responseText) {
+				if (responseText != '') {
+					document.getElementById('link-show').innerHTML = window.location.protocol + '//' + window.location.hostname + window.location.pathname + '?rid=' + responseText;
+					document.getElementById('share-links').style.display='none';
+					document.getElementById('share-spoiler').style.display='block';
+				}
+				else
+					document.getElementById('link-show').innerHTML='API недоступен';
+			}).catch(function() {
+				document.getElementById('link-show').innerHTML='API недоступен';
+			});		
+	}
+	
+	function copyLink(){
+		var copyText = document.getElementById('link-show');
+		copyText.select();
+		document.execCommand("copy");
+		document.getElementById('share-spoiler').style.display='none';
+		document.getElementById('share-links').style.display='block';
+		alert('Ссылка скопирована в буфер');
+	}
+	
+document.addEventListener("DOMContentLoaded", function(){
+	let searchParams = new URLSearchParams(location.search);
+	let RID = searchParams.get('rid');
+	
+	if (RID === null) {
+		timerId = setInterval(function(){
+			let now = new Date;
+			let curHour = (now.getHours() < 10) ? '0' + now.getHours() : '' + now.getHours();
+			let curMin = (now.getMinutes() < 10) ? '0' + now.getMinutes() : '' + now.getMinutes();
+			let curSec = (now.getSeconds() < 10) ? '0' + now.getSeconds() : '' + now.getSeconds();
+			let GMTHour = now.getTimezoneOffset() / -60;
+			let GMT = GMTHour;
+			if (GMTHour < 0) GMT = '-' + GMT;
+			if (GMTHour > 0) GMT = '+' + GMT;
+			document.getElementById('date').innerHTML = now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear() + ', ' + curHour + ':' + curMin + ':' + curSec + ', GMT ' + GMT;
+			document.getElementById('date3').innerHTML = now.getDate() + '.' + (now.getMonth() + 1) + '.' + now.getFullYear() + ', ' + curHour + ':' + curMin + ':' + curSec + ', GMT ' + GMT;
+		}, 1000);
+	} else {
+		document.getElementById('list1').style.display='none';
+		document.getElementById('list3').style.display='block';
+		document.getElementById('gen-btn').style.display='none';
+		document.getElementById('again-btn').style.display='none';
+		document.getElementById('time').style.display='block';
+		document.getElementById('time2').style.display='none';
+		document.getElementById('main-title').style.display='none';
+		document.getElementById('outNumTitle').style.display='block';
+		document.getElementById('outNumTitle').innerHTML='Поздравляем!<br><br><i>Победившие билеты:</i>';
+		
+		
+		GetData('/modules/nrandsteps/api.php?rid=' + RID).then(function(responseText) {
+
+			if (responseText.indexOf('|') == -1) {
+				document.getElementById('number-list2').innerHTML = responseText;
+			} else {
+				let Results = responseText.split('|');
+				document.getElementById('numbers').style.fontSize = '32px';
+				document.getElementById('numbers').innerHTML=Results[1].replaceAll(',', ' ').trim();
+				//document.getElementById('number-list2').innerHTML=Results[1].replaceAll(',', ' ').trim();
+				document.getElementById('date2').innerHTML=Results[2];
+				document.getElementById('time-title').innerHTML='Создано';
+			}
+
+
+			}).catch(function() {
+				document.getElementById('link-show').innerHTML='API недоступен';
+			});		
+	}
+});
+	$('body').on('input', '.input-range', function(){
+	var value = this.value.replace(/[^\d]+/gi, '');
+	if (value < $(this).data('min')) {
+		this.value = $(this).data('min');
+	} else if (value > $(this).data('max')) {
+		this.value = $(this).data('max');
+	} else {
+		this.value = value;
+	}
+});
+</script>
+
+
+<div class="page">
+</div>
+
+</div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+</div>
+</div>
+
+{% include "includes/footer.html" %}
+
+<a href="index.html#top" class="cd-top">наверх</a>
+<script src='https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js' id='jquery-core-js'></script>
+<script src="../wp-content/themes/federicos/js/main.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+
+<html lang="ru" >
+<head>
+  <meta charset="UTF-8">
+  
+  
+  
+      <link rel="stylesheet" href="css/style14.css">
+
+  
+</head>
+<body>
+
+    <div id="app">
+    <section class="wrapper">   
+      <div class="password-box">
+        <span id="password" class="password" v-on:click="copyToClipboard">{{ password }}</span>
+        <span class="regenerate-password" v-on:click="generatePassword"></span>
+        <span class="copy-password" v-on:click="copyToClipboard"></span>
+        <span class="tooltip" v-if="copied">Пароль успешно скопирован!</span>
+      </div>
+      <form @keydown.enter.prevent="">
+        <div class="field-wrap">
+          <label>Сложность пароля</label>
+          <span class="range-value">{{strength.text}}</span>
+          <div class="range-slider_wrapper slider-strength" v-bind:class="strength.text">
+            <span class="slider-bar" v-bind:style="{ width: strength.score + '%' }"></span>
+            <input type="range" class="range-slider" min="0" max="100" v-model="strength.score" disabled>
+          </div>  
+        </div>
+
+        <div class="field-wrap">
+          <label>Длина</label>
+          <span class="range-value">{{settings.length}}</span>
+          <div class="range-slider_wrapper">
+            <span class="slider-bar" v-bind:style="{ width: lengthThumbPosition + '%' }"></span>
+            <input type="range" class="range-slider" min="6" v-bind:max="settings.maxLength" v-model="settings.length">
+          </div>  
+        </div>
+        <div class="field-wrap">  
+          <label>Цифры</label>
+          <span class="range-value">{{settings.digits}}</span>
+          <div class="range-slider_wrapper">
+            <span class="slider-bar"  v-bind:style="{ width: digitsThumbPosition + '%' }"></span>
+            <input type="range" class="range-slider" min="0" v-bind:max="settings.maxDigits" v-model="settings.digits">
+          </div>  
+        </div>
+        <div class="field-wrap">  
+          <label>Символы</label>
+          <span class="range-value">{{settings.symbols}}</span>
+          <div class="range-slider_wrapper">
+            <span class="slider-bar"  v-bind:style="{ width: symbolsThumbPosition + '%' }"></span>
+            <input type="range" class="range-slider" min="0" v-bind:max="settings.maxSymbols" v-model="settings.symbols">
+          </div>  
+        </div>
+      </form>
+    </section>
+  </div>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/vue/2.5.3/vue.min.js'></script>
+
+  
+
+    <script  src="js/index.js"></script>
+
+
+
+</body>
+
+</html>

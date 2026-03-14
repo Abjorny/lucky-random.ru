@@ -1,0 +1,349 @@
+
+<!DOCTYPE html> 
+<html lang="ru-RU">
+{% include "includes/head.html" %}
+<body>
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3EL26EFR9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Q3EL26EFR9');
+</script>
+	
+	<!-- Yandex.Metrika counter -->
+<script >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(86582371, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/86582371" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+	
+
+<div class="webpage">
+
+<div id="wrapper">
+
+{% include "includes/head-line.html" %}
+<div class="container">
+<div class="row">
+<div class="col-md-12">
+
+<div class="page">
+</div>
+<h1>Выбор победителя из списка</h1>
+<div id="one-news2">
+<div class="page2">
+
+<style>
+#wrapper2{
+	width:100%; max-width:550px; text-align:center; margin:0px auto;
+	border-radius:15px; border:3px solid gray;
+	padding:20px;border:1px solid #d4d4d4;box-shadow:5px 5px 20px rgba(0, 0, 0, 0.1);
+	background-color: #F5F5F5;
+}
+
+#link{text-decoration:none; border-bottom:1px dashed black; color:rgba(10,131,191,1);}
+#link:hover{color:rgba(0,174,234,1);}
+
+#my-title{text-align:center; padding-bottom:10px; font-size:22px; line-height:22px;}
+
+#btns{display:flex; justify-content:center;}
+
+@keyframes slidein {
+  from {
+    transform: translateY(-20%);
+    opacity:0;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity:1;
+  }
+}
+
+@keyframes slideout {
+  from {
+    transform2: translateY(+20%);
+    opacity:0;
+  }
+
+  to {
+    transform2: translateY(0%);
+    opacity:1;
+  }
+}
+
+#wordsout{
+	line-height:30px; justify-content:center; align-items:center; padding:20px; font-size:24px;
+	max-height:200px;
+	overflow-y:auto;
+}
+
+.words-anim{
+	animation-duration: 0.8s;
+	animation-name: slideout;
+}
+
+.words-anim2{
+	animation-duration: 0.8s;
+	animation-name: slidein;
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 80%;
+  margin: 20px 0;
+  height: 10px;
+  border-radius: 5px;  
+  background: #d3d3d3;
+  outline: none;
+  -webkit-transition: .2s;
+  transition: opacity .2s;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%; 
+  background: linear-gradient(0deg, rgba(13, 62, 46, 0.69) 10%, rgb(16, 151, 151) 80%);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #0b9be2;
+  cursor: pointer;
+}
+
+#my-button{
+border-radius:25px;
+padding:10px 20px;
+margin:0 4px;
+font-family: 'Lobster-Regular';
+url('wp-content/themes/federicos/fonts/Lobster-Regular.ttf') format('truetype'),
+font-weight: normal;
+font-style: italic;
+background: linear-gradient(0deg, rgba(13, 62, 46, 0.69) 10%, rgb(16, 151, 151) 80%);
+color:white;
+text-align:center;
+font-size:16px;
+transition: 0.5s;
+cursor:pointer;
+-moz-user-select: none; -webkit-user-select: none;
+}
+
+#my-button:hover{background: linear-gradient(0deg, rgba(25, 42, 38, 0.69) 10%, rgb(6, 131, 128) 100%);}
+
+textarea,input[type=text],input[type=number]{border:1px solid gray; border-radius:5px; padding:5px; outline:none;}
+textarea:hover,input[type=text]:hover{border-color:gray;}
+input[type=number]{padding:10px; width:50px; margin-bottom:10px;}
+
+#share-spoiler{display:none; padding-top:5px;}
+
+#share-links{padding-top:5px;}
+
+#exclude{padding-bottom:10px; display:flex; height:25px; align-items:center; justify-content:center;}
+</style>
+
+	<div id="wrapper2">
+		<div id="my-title">Случайный выбор из списка:</div>
+		<div id="wordsout">-</div>
+		<input oninput="countChange()" type="range" class="slider" id="count" min="1" max="50" value="1"><br>
+		<div style="padding-bottom:15px; font-size:17px;">Количество записей: <span id="max-count">1</span></div>
+		<div id="btns"><div id="my-button" onclick="Gen();">Сгенерировать</div></div>
+		<div style="text-align:center; padding:10px 0;">Сгенерировано <span id="date"></span></div>
+		<div id="exclude"><input type="checkbox" id="unique_r" checked="checked" style="margin-right:4px;"><label for="unique_r"> исключить повторения</label></div>
+		<div id="list"><textarea id="wordlist" style="width:calc(80% - 20px); height:163px;" maxlength="8388607" autocomplete="off" placeholder="Укажите список слов или фраз, с новой строки.
+Пример:
+Иван Васильевич
+Анна Владимировна
+Тимофей Александрович
+
+Пример 2:
+1 Иван Васильевич
+2 Анна Владимировна
+3 Тимофей Александрович"></textarea></div>
+		<div id="share-links"><a href="#" id="link" onclick="SaveWords(); return false">Поделиться результатом</a><br>
+		</div>
+		<div id="share-spoiler">
+			<a href="#" id="link" onclick="copyLink(); return false">Скопировать в буфер обмена</a><br>
+			<textarea id="link-show" style="width:350px; height:40px; margin-top:16px;" autocomplete="off" placeholder="ссылка"></textarea>
+		</div>
+	</div>
+
+<script>
+	function PostData(URL, Data){
+		 return new Promise(function(resolve, reject) {
+		 
+			var request = new XMLHttpRequest();
+			request.open('POST', URL);
+			//request.setRequestHeader('Content-type', 'text/plain');
+			request.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+			
+			request.onload = function() {
+				if	(request.status == 200)
+					resolve(request.response);
+				else
+					reject();
+			}
+			
+			request.onerror = function() {
+				reject();
+			};
+			
+			request.send(Data);
+		});
+	}
+	
+	function countChange(){
+		document.getElementById('max-count').innerHTML = document.getElementById('count').value;
+		if (document.getElementById('count').value == 1)
+			document.getElementById('exclude').style.display='none';
+		else
+			document.getElementById('exclude').style.display='flex';
+	}
+	
+	function OutResult(Str){
+		if (Str.indexOf('|') == -1) {
+			document.getElementById('wordsout').innerHTML = Str;
+		} else {
+			let Results = Str.split('|');
+			let wordsOut = Results[0].trim().replaceAll(";", "<br>");
+			if (wordsOut == '')
+				wordsOut = '-';
+			
+			document.getElementById('wordsout').innerHTML = wordsOut;
+			document.getElementById('date').innerHTML = Results[1];
+		}
+		document.getElementById('wordsout').setAttribute('class', 'words-anim');
+	}
+	
+	function Gen(){
+		document.getElementById('wordsout').setAttribute('class', '');
+		let num_count = document.getElementById('count').value;
+		let words = document.getElementById('wordlist').value.trim().replaceAll("\n", ';');
+		words += ';';
+		
+		let uniqueActivate = '';
+		if (document.getElementById('unique_r').checked)
+			uniqueActivate = '&unique=1';
+		
+		PostData('/modules/lrand/api.php', 'count=' + num_count + '&words=' + words + uniqueActivate).then(function(responseText) {
+			OutResult(responseText);
+		}).catch(function() {
+			document.getElementById('wordsout').innerHTML = 'API недоступен';
+		});
+	}
+	
+	function SaveWords(){
+		let num_count = document.getElementById('count').value;
+		let words = document.getElementById('wordsout').innerHTML.trim();
+		if (words == '-') return;
+		words = words.replaceAll("<br>", ';') +  ';';
+
+		let uniqueActivate = '';
+		if (document.getElementById('unique_r').checked)
+			uniqueActivate = '&unique=1';
+		
+		let date = document.getElementById('date').innerHTML;
+		
+		PostData('/modules/lrand/api.php', 'save=1&words=' + words + '&d=' + date + '&count=' + num_count + uniqueActivate).then(function(responseText) {
+			if (responseText != '') {
+				document.getElementById('link-show').innerHTML=window.location.protocol + '//' + window.location.hostname + window.location.pathname + '?rid=' + responseText;
+				document.getElementById('share-links').style.display='none';
+				document.getElementById('share-spoiler').style.display='block';
+			}
+			else
+				document.getElementById('link-show').innerHTML='API недоступен';
+		}).catch(function() {
+			document.getElementById('link-show').innerHTML='API недоступен';
+		});		
+	}
+	
+	function OutResult2(Str){
+		if (Str.indexOf('|') == -1) {
+			document.getElementById('wordsout').innerHTML = 'API недоступен';
+		} else {
+			let Results = Str.split('|');
+			document.getElementById('my-title').innerHTML = 'Сохраненный результат №' + Results[0];
+			let wordItems = Results[1].split(';');
+			document.getElementById('wordsout').innerHTML = '';
+			for (let i = 0; i < wordItems.length; i++) {
+				if (wordItems[i].trim() != '')
+					document.getElementById('wordsout').innerHTML += wordItems[i].trim() + '<br>';
+			}
+			
+			document.getElementById('max-count').innerHTML = Results[2];
+
+			if (Results[3] == 1) document.getElementById('unique_r').checked = true; else document.getElementById('unique_r').checked = false;
+				
+			document.getElementById('date').innerHTML = Results[4];
+		}
+	}
+	
+	function copyLink(){
+		var copyText = document.getElementById('link-show');
+		copyText.select();
+		document.execCommand("copy");
+		document.getElementById('share-spoiler').style.display='none';
+		document.getElementById('share-links').style.display='block';
+		alert('Ссылка скопирована в буфер');
+	}
+	
+document.addEventListener("DOMContentLoaded", function(){
+	let searchParams = new URLSearchParams(location.search);
+	let RID = searchParams.get("rid");
+	document.getElementById('unique_r').checked = true;
+	document.getElementById('count').value = 1;
+	
+	if (RID != null) {
+		PostData('/modules/lrand/api.php', 'rid=' + RID).then(function(responseText) {
+			document.getElementById('btns').style.display = 'none';
+			document.getElementById('count').style.display = 'none';
+			document.getElementById('wordlist').style.display = 'none';
+			document.getElementById('share-links').style.display = 'none';
+			OutResult2(responseText);
+			document.getElementById('exclude').style.display='flex';
+		}).catch(function() {
+			//console.log('error');
+		});
+	}
+	
+});
+</script>
+</div>
+</div>
+
+<div class="page">
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+{% include "includes/footer.html" %}
+
+<a href="index.html#top" class="cd-top">наверх</a>
+<script src='https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js' id='jquery-core-js'></script>
+<script src="../wp-content/themes/federicos/js/main.js"></script>
+
+
+</body>
+</html>

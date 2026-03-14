@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style type="text/css">
+
+#wrapper{
+	text-align:center; margin:-8px auto;
+	border-radius:15px; border:3px solid gray;
+	padding:10px;border:1px solid #d4d4d4;box-shadow:2px 2px 8px rgba(0, 0, 0, 0.1);
+	background-color: #F5F5F5;
+}
+#title{text-align:center; font-size:22px; margin:10px auto;}
+
+@keyframes slide {
+  from {
+    opacity:0;
+  }
+
+  to {
+    opacity:1;
+  }
+}
+
+#text{
+	height:auto; min-height:200px; display:flex; justify-content:center; flex-direction:column; padding:5px; font-size:20px;
+	}
+
+#author{font-style:italic; margin-top:10px; font-size:18px;}
+
+.text-anim{
+	animation-duration: 0.8s;
+	animation-name: slide;
+}
+
+#likes{display:flex; justify-content:center; align-items:center; padding:10px; margin-bottom:20px;}
+#like,#dislike{cursor:pointer; margin:0 10px; height:40px; width:40px; background-image:url(images/like.png); background-repeat:no-repeat; background-size:cover;}
+#likes-count,#dislikes-count{cursor:pointer; margin:4px 0;}
+#dislike{background-image:url(images/dislike.png);}
+#like:hover,#dislike:hover{opacity:0.5;}
+
+#btns{display:flex; justify-content:center;}
+
+#button{
+border-radius:25px;
+padding:15px 25px;
+margin:0 4px;
+background: linear-gradient(0deg, rgba(13, 62, 46, 0.69) 10%, rgb(16, 151, 151) 80%);
+color:white;
+text-align:center;
+font-size:18px;
+transition: 0.5s;
+cursor:pointer;
+-moz-user-select: none; -webkit-user-select: none;
+}
+
+#button:hover{background: linear-gradient(0deg, rgba(25, 42, 38, 0.69) 10%, rgb(6, 131, 128) 100%);}
+</style>
+<script type="text/javascript">
+	var	AllowLikes = false;
+	function GetData(URL){
+		return new Promise(function(resolve, reject) {
+			var request = new XMLHttpRequest();
+			
+			request.open('GET', URL, true);
+			
+			request.onload = function() {
+				if	(request.status == 200)
+					resolve(request.responseText);
+				else
+					reject();
+			}
+			
+			request.onerror = function() {
+				reject();
+			};
+			
+			request.send();
+		});
+	}
+	
+	function OutResult(Str){
+		if (Str.indexOf('|') != -1) {
+			let Results = Str.split('|');
+			document.getElementById('text_id').value = Results[0];
+			document.getElementById('text').innerHTML = '<div>' + Results[1] + '</div>';
+			if (Results[2].trim() != '')
+				document.getElementById('text').innerHTML += '<div id="author">—' + Results[2] + '</div>';
+			document.getElementById('likes-count').innerHTML = Results[3];
+			document.getElementById('dislikes-count').innerHTML = Results[4];
+		}
+	}
+	
+	function Gen(){
+		document.getElementById('text').setAttribute('class', '');
+		GetData('/modules/mrand/api.php').then(function(responseText) {
+			OutResult(responseText);
+			document.getElementById('text').setAttribute('class', 'text-anim');
+			AllowLikes = true;
+		}).catch(function() {
+			document.getElementById('text').innerHTML = 'API недоступен';
+		});
+			
+	}
+	
+	function AddLike(){
+		if (AllowLikes == false)
+			return;
+		GetData('/modules/mrand/api.php?like=1&tid=' + document.getElementById('text_id').value).then(function(responseText) {
+			if (responseText.indexOf('|') != -1) {
+				let Results = responseText.split('|');
+				document.getElementById('likes-count').innerHTML = Results[0];
+				document.getElementById('dislikes-count').innerHTML = Results[1];
+				AllowLikes = false;
+			}
+		}).catch(function() {
+			console.log('Сервер недоступен');
+			//document.getElementById('text').innerHTML = 'API недоступен';
+		});
+	}
+	
+	function AddDisLike(){
+		if (AllowLikes == false)
+			return;
+		GetData('/modules/mrand/api.php?dislike=1&tid=' + document.getElementById('text_id').value).then(function(responseText) {
+			if (responseText.indexOf('|') != -1) {
+				let Results = responseText.split('|');
+				document.getElementById('likes-count').innerHTML = Results[0];
+				document.getElementById('dislikes-count').innerHTML = Results[1];
+				AllowLikes = false;
+			}
+		}).catch(function() {
+			console.log('Сервер недоступен');
+			//document.getElementById('text').innerHTML = 'API недоступен';
+		});
+	}
+	
+document.addEventListener("DOMContentLoaded", function(){
+	Gen();
+});
+</script>
+</head>
+<body>
+	<div id="wrapper">
+		<div id="title">Мудрость:</div>
+		<div id="text"><div id="author"></div></div>
+		<div id="likes">
+			<div>
+				<div id="like" onclick="AddLike()"></div>
+				<div id="likes-count">0</div>
+			</div>
+			
+			<div>
+				<div id="dislike" onclick="AddDisLike()"></div>
+				<div id="dislikes-count">0</div>
+			</div>
+		</div>
+		<div id="btns"><div id="button" onclick="Gen();">Сгенерировать</div></div>
+		<div style="padding:10px 0;"></div>
+		<input type="hidden" id="text_id" value="01">
+	</div>
+</body>
+</html>
